@@ -1,0 +1,46 @@
+{
+  "incident": {
+    "id": "OS-INC-1001",
+    "title": "OpenStack VM ERROR with Nova Compute Service DOWN",
+    "severity": "S2",
+    "status": "OPEN",
+    "environment": "SIMULATED",
+    "detected_at": "2026-12-03T15:30:00",
+    "description": "A virtual machine is in ERROR state and its compute host reports the Nova Compute service as DOWN.",
+    "affected_resources": {
+      "instance": {
+        "name": "web-prod-03",
+        "id": "instance-1003",
+        "status": "ERROR",
+        "power_state": "NOSTATE",
+        "task_state": null,
+        "host": "compute-02"
+      },
+      "compute_service": {
+        "binary": "nova-compute",
+        "host": "compute-02",
+        "status": "down",
+        "state": "enabled"
+      },
+      "network_port": {
+        "id": "port-2003",
+        "network": "web-network",
+        "status": "DOWN",
+        "admin_state_up": true
+      }
+    },
+    "diagnostic_clues": [
+      "Nova Compute service heartbeat is missing",
+      "VM is in ERROR state",
+      "Neutron port is DOWN",
+      "Root cause is not yet confirmed"
+    ],
+    "investigation_required": [
+      "Verify Nova Compute service status",
+      "Inspect Nova Compute logs",
+      "Check compute host resource availability",
+      "Verify VM and Neutron port status",
+      "Determine whether recovery or escalation is required"
+    ]
+  }
+}
