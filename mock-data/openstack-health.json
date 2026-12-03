@@ -1,0 +1,21 @@
+﻿{
+  "compute_services": [
+    {"Binary": "nova-compute", "Host": "compute-01", "State": "up", "Status": "enabled"},
+    {"Binary": "nova-compute", "Host": "compute-02", "State": "down", "Status": "enabled"},
+    {"Binary": "nova-scheduler", "Host": "controller-01", "State": "up", "Status": "enabled"}
+  ],
+  "network_agents": [
+    {"Agent Type": "Open vSwitch agent", "Host": "compute-01", "Alive": true},
+    {"Agent Type": "L3 agent", "Host": "controller-01", "Alive": true},
+    {"Agent Type": "DHCP agent", "Host": "compute-02", "Alive": false}
+  ],
+  "volume_services": [
+    {"Binary": "cinder-volume", "Host": "storage-01", "State": "up"},
+    {"Binary": "cinder-scheduler", "Host": "controller-01", "State": "up"}
+  ],
+  "instances": [
+    {"ID": "vm-001", "Name": "web-server-01", "Status": "ACTIVE"},
+    {"ID": "vm-002", "Name": "db-server-01", "Status": "ERROR"},
+    {"ID": "vm-003", "Name": "app-server-01", "Status": "ACTIVE"}
+  ]
+}
